@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <nav class="bg-gray-900 text-white px-6 py-4 flex flex-wrap justify-between items-center gap-3">
+    <h1 class="text-xl font-bold">Admin Panel</h1>
+    <div class="flex gap-3 items-center">
+      <a href="/" target="_blank" class="text-sm hover:underline">Saytni korish</a>
+      <a href="/admin/product/new"
+        class="bg-green-600 hover:bg-green-700 px-4 py-1.5 rounded-lg text-sm font-semibold">+ Yangi</a>
+      <a href="/admin/logout"
+        class="bg-red-600 hover:bg-red-700 px-4 py-1.5 rounded-lg text-sm font-semibold">Chiqish</a>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 py-6">
+
+    <% if (success.length) { %>
+      <p class="bg-green-100 text-green-700 px-4 py-2 rounded-lg mb-4"><%= success[0] %></p>
+    <% } %>
+    <% if (error.length) { %>
+      <p class="bg-red-100 text-red-700 px-4 py-2 rounded-lg mb-4"><%= error[0] %></p>
+    <% } %>
+
+    <p class="mb-4 text-gray-600">Jami mahsulotlar: <b><%= products.length %></b></p>
+
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50 text-gray-600 uppercase text-xs">
+          <tr>
+            <th class="p-3 text-left">Rasm</th>
+            <th class="p-3 text-left">Nomi</th>
+            <th class="p-3 text-left">Kategoriya</th>
+            <th class="p-3 text-left">Narx</th>
+            <th class="p-3 text-left">Holat</th>
+            <th class="p-3 text-left">Amallar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (products.length === 0) { %>
+            <tr><td colspan="6" class="p-6 text-center text-gray-500">Hozircha mahsulot yoq</td></tr>
+          <% } %>
+          <% products.forEach(p => { %>
+            <tr class="border-t border-gray-100 hover:bg-gray-50">
+              <td class="p-3">
+                <img src="<%= p.image || '/img/no-image.png' %>" alt="<%= p.name %>"
+                  class="w-12 h-12 object-cover rounded-lg">
+              </td>
+              <td class="p-3 font-medium"><%= p.name %></td>
+              <td class="p-3 text-gray-600"><%= p.category %></td>
+              <td class="p-3"><%= p.price.toLocaleString() %> so'm</td>
+              <td class="p-3"><%= p.inStock ? '✅' : '❌' %></td>
+              <td class="p-3">
+                <div class="flex gap-2">
+                  <a href="/product/<%= p._id %>" target="_blank"
+                    class="bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded text-xs">👁</a>
+                  <a href="/admin/product/<%= p._id %>/edit"
+                    class="bg-blue-100 hover:bg-blue-200 text-blue-700 px-2 py-1 rounded text-xs">✏️</a>
+                  <form method="POST" action="/admin/product/<%= p._id %>/delete"
+                    onsubmit="return confirm('O\'chirilsinmi?')">
+                    <button class="bg-red-100 hover:bg-red-200 text-red-700 px-2 py-1 rounded text-xs">🗑</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+</body>
+</html>

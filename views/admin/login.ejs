@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 min-h-screen flex items-center justify-center p-4">
+
+  <form method="POST" action="/admin/login"
+    class="bg-white rounded-2xl shadow-xl p-8 w-full max-w-sm flex flex-col gap-4">
+    <h2 class="text-2xl font-bold text-center">Admin Panel</h2>
+
+    <% if (error.length) { %>
+      <p class="bg-red-100 text-red-700 text-sm px-4 py-2 rounded-lg"><%= error[0] %></p>
+    <% } %>
+
+    <input type="text" name="username" placeholder="Login" required
+      class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900">
+
+    <input type="password" name="password" placeholder="Parol" required
+      class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900">
+
+    <button type="submit"
+      class="bg-gray-900 text-white py-2.5 rounded-lg font-semibold hover:bg-gray-700 transition">
+      Kirish
+    </button>
+
+    <a href="/" class="text-center text-sm text-gray-500 hover:text-gray-900">← Saytga qaytish</a>
+  </form>
+
+</body>
+</html>
